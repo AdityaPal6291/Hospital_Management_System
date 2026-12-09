@@ -34,7 +34,7 @@ db = firestore.client()
 
 
 # --- Login logic ---
-@app.route('/login', methods=['GET', 'POST'])
+@app.route('./login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
         password = request.form.get('password')
@@ -65,7 +65,7 @@ def home():
     return render_template('index.html', critical=crit, normal=norm, doctors=docs, inventory=inventory)
 
 # --- Logic: Patient Admission ---
-@app.route('/add_patient', methods=['POST'])
+@app.route('./add_patient', methods=['POST'])
 def add_patient():
     name = request.form.get('name')
     phone = request.form.get('phone')
@@ -84,7 +84,7 @@ def add_patient():
     return redirect(url_for('home'))
 
 # --- Logic: Doctor Registration ---
-@app.route('/add_doctor', methods=['POST'])
+@app.route('./add_doctor', methods=['POST'])
 def add_doctor():
     d_name = request.form.get('doc_name')
     spec = request.form.get('specialty')
@@ -94,7 +94,7 @@ def add_doctor():
     })
     return redirect(url_for('home'))
 
-@app.route('/logout')
+@app.route('./logout')
 def logout():
     session.pop('logged_in', None)
     return redirect(url_for('login'))
